@@ -1,0 +1,149 @@
+/* 1. WARNA: semua warna ada di satu tempat, jadi mudah diganti */
+:root {
+  --bg: #ffe66d;
+  --kartu: #ffffff;
+  --teks: #111111;
+  --garis: #111111;
+  --pink: #ff7eb6;
+  --biru: #6ec6ff;
+  --hijau: #8de58f;
+  --oranye: #ffb55e;
+  --kuning: #9a5b00;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+/* Warna mode gelap (ikut pengaturan HP, atau lewat tombol) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16161a;
+    --kartu: #24242b;
+    --teks: #f4f4f4;
+    --garis: #f4f4f4;
+    --kuning: #ffc857;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16161a;
+  --kartu: #24242b;
+  --teks: #f4f4f4;
+  --garis: #f4f4f4;
+  --kuning: #ffc857;
+  color-scheme: dark;
+}
+
+/* 2. DASAR */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--teks);
+  font:
+    16px/1.65 system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+/* 3. BLOK: kotak dengan garis tebal dan bayangan keras (inilah gaya utamanya) */
+.blok {
+  background: var(--kartu);
+  border: 3px solid var(--garis);
+  box-shadow: 6px 6px 0 var(--garis);
+  padding: 20px;
+}
+
+/* 4. JUDUL: kotak pink paling atas */
+.judul {
+  background: var(--pink);
+  color: #111;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 10vw, 4rem);
+  line-height: 1;
+  font-weight: 900;
+}
+.peran {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+.tema {
+  background: #fff;
+  color: #111;
+  border: 3px solid #111;
+  cursor: pointer;
+  line-height: 0;
+  padding: 4px;
+}
+.tema:focus-visible {
+  outline: 3px solid #111;
+  outline-offset: 3px;
+}
+
+/* 5. GRID: dua kolom di layar lebar, satu kolom di HP */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.lebar {
+  grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 6. LABEL dan BARIS DATA */
+.label {
+  display: inline-block;
+  margin: 0 0 12px;
+  padding: 2px 10px;
+  border: 3px solid var(--garis);
+  color: #111;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.pink {
+  background: var(--pink);
+}
+.biru {
+  background: var(--biru);
+}
+.hijau {
+  background: var(--hijau);
+}
+.oranye {
+  background: var(--oranye);
+}
+p {
+  margin: 0;
+}
+.baris {
+  padding: 8px 0;
+  border-top: 2px solid var(--garis);
+}
+.baris small {
+  display: block;
+  font-weight: 700;
+  opacity: 0.7;
+}
+.kosong {
+  color: var(--kuning);
+  font-weight: 600;
+}
